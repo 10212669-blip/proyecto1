@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Simple</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:.4s;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    width:350px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+h1{
+    margin-bottom:15px;
+}
+
+#hora{
+    font-size:2rem;
+    margin:20px 0;
+    font-weight:bold;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    background:#3b82f6;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Mi Dashboard</h1>
+    <p>Hora actual</p>
+
+    <div id="hora">00:00:00</div>
+
+    <button onclick="cambiarTema()">
+        Cambiar Tema
+    </button>
+</div>
+
+<script>
+function actualizarHora(){
+    const ahora = new Date();
+
+    document.getElementById("hora").innerHTML =
+        ahora.toLocaleTimeString();
+}
+
+setInterval(actualizarHora,1000);
+actualizarHora();
+
+let oscuro = true;
+
+function cambiarTema(){
+
+    if(oscuro){
+        document.body.style.background="#e2e8f0";
+        document.body.style.color="#000";
+    }else{
+        document.body.style.background="#0f172a";
+        document.body.style.color="#fff";
+    }
+
+    oscuro = !oscuro;
+}
+</script>
+
+</body>
+</html>
